@@ -167,7 +167,7 @@ def evaluate_params_cv(
     elif isinstance(cv_groups, pd.DataFrame):
         splits = cv.split(cv_groups)
     else:
-        splits = cv.split(X, cv_groups)
+        splits = cv.split(X, y=cv_groups, groups=cv_groups)
 
     fold_scores = []
     for train_indices, val_indices in splits:
